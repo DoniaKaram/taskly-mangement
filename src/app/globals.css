@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Colors */
+  --color-primary: #001848;
+  --background-primary: #fafafa;
+  --error-color: #ba1a1a;
+  --success-color: #006844;
+  --text-color: #ffffff;
+  --heading-color: #e0e5f0;
+
+  /* Typography */
+  --font-weight-normal: 500;
+  --font-weight-bold: 700;
+  --text-size-small: 12px;
+
+  /* Spacing */
+  --gap-1: 24px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --padding-left: 20px;
+  --padding-right: 20px;
+  /* Border Radius */
+  --border-radius: 10px;
+  --border: 1px;
+}
