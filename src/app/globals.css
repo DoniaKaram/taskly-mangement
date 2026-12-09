@@ -1,13 +1,13 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
   /* Colors */
   --color-primary: #001848;
-  --background-primary: #fafafa;
-  --error-color: #ba1a1a;
-  --success-color: #006844;
-  --text-color: #ffffff;
-  --heading-color: #e0e5f0;
+  --color-background-primary: #fafafa;
+  --color-error-color: #ba1a1a;
+  --color-success-color: #006844;
+  --color-text-color: #ffffff;
+  --color-heading-color: #e0e5f0;
 
   /* Typography */
   --font-weight-normal: 500;
@@ -15,12 +15,15 @@
   --text-size-small: 12px;
 
   /* Spacing */
-  --gap-1: 24px;
-  --padding-top: 16px;
-  --padding-bottom: 16px;
-  --padding-left: 20px;
-  --padding-right: 20px;
+  --spacing-gap-1: 24px;
+  --spacing-padding-top: 16px;
+  --spacing-padding-bottom: 16px;
+  --spacing-padding-left: 20px;
+  --spacing-padding-right: 20px;
   /* Border Radius */
-  --border-radius: 10px;
-  --border: 1px;
+  /* Border Radius */
+  --radius-default: 10px;
+
+  /* Border */
+  --border-width-default: 1px;
 }

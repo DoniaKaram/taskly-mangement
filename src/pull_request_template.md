@@ -7,34 +7,34 @@ I created Autinticated laypot contains navbar and sidebar
 
 ### 2. Completed Tasks
 
-| Task ID | Task title | Status |
-|---|---|---|
-| TASK-01 | [Sign UP] | Completed |
-| TASK-02 | [login] | Completed |
-| TASK-3| [Autnticated Layout] | Completed |
+| Task ID | Task title           | Status    |
+| ------- | -------------------- | --------- |
+| TASK-01 | [Sign UP]            | Completed |
+| TASK-02 | [login]              | Completed |
+| TASK-3  | [Autnticated Layout] | Completed |
 
 ### 3. Task Demonstrations — Jam.dev
 
 Add one Jam.dev recording for every completed task. Each recording should show the feature working, the main user flow, and relevant edge cases.
 https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbnllfolmkmmekfmci
 
-| Task ID | Task title | Jam.dev recording |
-|---|---|---|
-|TASK-01 | [Sign UP] | [Paste Jam.dev link] |
-| TASK-02| [login] || [Paste Jam.dev link] |
-TASK-03 | [authintcated layout] |
-
+| Task ID | Task title            | Jam.dev recording    |
+| ------- | --------------------- | -------------------- |
+| TASK-01 | [Sign UP]             | [Paste Jam.dev link] |
+| TASK-02 | [login]               |                      | [Paste Jam.dev link] |
+| TASK-03 | [authintcated layout] |
 
 **Recording checklist**
+
 - [ ] Every completed task has its own Jam.dev recording.
 - [ done] The recording demonstrates the actual implementation, not just code.
 - [done ] Main user flows and relevant edge cases are demonstrated.
 - [done ] No credentials, API keys, personal data, or secrets are visible.
 
-
 ### 4. Implementation Details
 
 Describe important technical decisions and implementation details:
+
 - Main components, features, or utilities added.
 - Important logic or architectural decisions.
 - Reusable components or patterns introduced.
@@ -55,6 +55,7 @@ Explain how you tested the implementation. Mention any scenarios that need speci
 ### 6. Pre-submission Checklist
 
 **Code quality**
+
 - [done ] Lint command passes.
 - [done ] TypeScript/type checks pass.
 - [done ] No unused imports or variables.
@@ -62,11 +63,13 @@ Explain how you tested the implementation. Mention any scenarios that need speci
 - [done ] No unnecessary duplication or unrelated refactoring.
 
 **Build & stability**
+
 - [done ] Production build completes successfully.
 - [ done] No known runtime errors.
 - [ done] No unexpected browser console errors or warnings.
 
 **Code cleanliness & security**
+
 - [ done] No temporary hardcoded/mock data unless explicitly required by the task.
 - [ ] No unnecessary `console.log` or debugging statements.
 - [ ] No commented-out or dead code.
@@ -74,6 +77,7 @@ Explain how you tested the implementation. Mention any scenarios that need speci
 - [ ] No exposed secrets, API keys, tokens, or credentials.
 
 **Git & PR**
+
 - [ ] All weekly tasks are included in this PR.
 - [ ] No unrelated changes are included.
 - [ ] Commit messages are meaningful.

@@ -1,7 +1,5 @@
-import SignUpPage from "../app/signUp/page";
+import SignUpPage from "./SignUp/page";
 
 export default function Home() {
-  return (
-   <SignUpPage />
-  );
+  return <SignUpPage />;
 }

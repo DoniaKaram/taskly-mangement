@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -30,10 +29,7 @@ const projectLinks = [
   { label: "Details", href: "/project/details", icon: FileText },
 ];
 
-export default function Sidebar({
-  collapsed,
-  onToggleCollapse,
-}: SidebarProps) {
+export default function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
   const pathname = usePathname();
 
   const [accordionOpen, setAccordionOpen] = useState(true);
@@ -67,7 +63,7 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`fixed left-0 top-0 z-40 hidden h-screen flex-col border-r border-[#E9EBF2] bg-[#F0F2FF] transition-all duration-300 lg:flex ${
+      className={`fixed top-0 left-0 z-40 hidden h-screen flex-col border-r border-[#E9EBF2] bg-[#F0F2FF] transition-all duration-300 lg:flex ${
         collapsed ? "w-16" : "w-60"
       }`}
     >
@@ -102,7 +98,6 @@ export default function Sidebar({
           {!collapsed && <span>My Statistics</span>}
         </Link>
 
-        
         <div className="relative" ref={popupRef}>
           {collapsed ? (
             <button
@@ -154,9 +149,8 @@ export default function Sidebar({
             </>
           )}
 
-    
           {collapsed && projectPopupOpen && (
-            <div className="absolute left-14 top-0 z-50 w-48 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-lg">
+            <div className="absolute top-0 left-14 z-50 w-48 rounded-lg border border-[#E5E7EB] bg-white p-2 shadow-lg">
               <p className="px-2 py-2 text-xs font-semibold text-[#041B3C]">
                 Current Active Project
               </p>

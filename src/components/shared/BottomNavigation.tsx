@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -22,7 +21,7 @@ const links = [
 
 export default function BottomNavigation() {
   return (
-    <nav className="fixed bottom-0 left-0 z-30 grid w-full grid-cols-6 border-t border-[#E9EBF2] bg-white px-1 pb-[env(safe-area-inset-bottom)] pt-2 lg:hidden">
+    <nav className="fixed bottom-0 left-0 z-30 grid w-full grid-cols-6 border-t border-[#E9EBF2] bg-white px-1 pt-2 pb-[env(safe-area-inset-bottom)] lg:hidden">
       {links.map((item) => {
         const Icon = item.icon;
 

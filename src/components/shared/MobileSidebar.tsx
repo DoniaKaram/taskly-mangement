@@ -1,8 +1,15 @@
-
 "use client";
 
 import Link from "next/link";
-import { X, Folder, ChartNoAxesColumn, ListTodo, Users, FileText, LayoutDashboard } from "lucide-react";
+import {
+  X,
+  Folder,
+  ChartNoAxesColumn,
+  ListTodo,
+  Users,
+  FileText,
+  LayoutDashboard,
+} from "lucide-react";
 
 type MobileSidebarProps = {
   open: boolean;
@@ -18,15 +25,11 @@ const links = [
   { label: "Details", href: "/project/details", icon: FileText },
 ];
 
-export default function MobileSidebar({
-  open,
-  onClose,
-}: MobileSidebarProps) {
+export default function MobileSidebar({ open, onClose }: MobileSidebarProps) {
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
-     
       <button
         type="button"
         aria-label="Close navigation menu"
@@ -34,12 +37,9 @@ export default function MobileSidebar({
         className="absolute inset-0 bg-black/40"
       />
 
-      
-      <aside className="absolute left-0 top-0 flex h-full w-72 max-w-[85vw] flex-col bg-[#F0F2FF] shadow-xl">
+      <aside className="absolute top-0 left-0 flex h-full w-72 max-w-[85vw] flex-col bg-[#F0F2FF] shadow-xl">
         <div className="flex h-16 items-center justify-between border-b border-[#E5E8F2] px-5">
-          <span className="text-sm font-bold text-[#041B3C]">
-            ◈ TASKLY
-          </span>
+          <span className="text-sm font-bold text-[#041B3C]">◈ TASKLY</span>
 
           <button
             type="button"

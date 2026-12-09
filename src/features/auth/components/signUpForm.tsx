@@ -1,22 +1,17 @@
-
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import {
-  signUpSchema,
-  type SignUpFormValues,
-} from "../schemas/signUpSchema";
-
-import { signUp } from "../services/auth.service";
+import { signUpAction } from "../actions/signUp.action";
+import { signUpSchema, type SignUpFormValues } from "../schemas/signUpSchema";
 
 export default function SignUpForm() {
   const router = useRouter();
-  const [apiError, setApiError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   const {
     register,
@@ -37,25 +32,25 @@ export default function SignUpForm() {
   const password = watch("password") || "";
 
   const onSubmit = async (values: SignUpFormValues) => {
-    setApiError("");
+    setServerError("");
+    setSuccessMessage("");
 
-    try {
-      await signUp(values);
-      router.replace("/login");
-    } catch (error) {
-      setApiError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please try again."
-      );
+    const result = await signUpAction(values);
+
+    if (!result.success) {
+      setServerError(result.message);
+      return;
     }
+
+    setSuccessMessage("Account created successfully. Please check your email.");
+
+    router.push("/login");
   };
 
   const inputClass =
     "w-full rounded-md bg-[#D7E2FF] px-3 py-3 text-sm text-[#737685] placeholder:text-[#737685]outline-none transition focus:ring-2 focus:ring-blue-400";
 
-  const labelClass =
-    "mb-1.5 block text-xs font-bold text-[#4F5F7B]";
+  const labelClass = "mb-1.5 block text-xs font-bold text-[#4F5F7B]";
 
   return (
     <form
@@ -63,7 +58,6 @@ export default function SignUpForm() {
       noValidate
       className="w-full space-y-4"
     >
-     
       <div>
         <label htmlFor="name" className={labelClass}>
           Name
@@ -82,13 +76,10 @@ export default function SignUpForm() {
         </p>
 
         {errors.name && (
-          <p className="mt-1 text-xs text-red-500">
-            {errors.name.message}
-          </p>
+          <p className="mt-1 text-xs text-red-500">{errors.name.message}</p>
         )}
       </div>
 
-    
       <div>
         <label htmlFor="email" className={labelClass}>
           Email
@@ -103,13 +94,10 @@ export default function SignUpForm() {
         />
 
         {errors.email && (
-          <p className="mt-1 text-xs text-red-500">
-            {errors.email.message}
-          </p>
+          <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
         )}
       </div>
 
-      
       <div>
         <label htmlFor="jobTitle" className={labelClass}>
           JOB TITLE (OPTIONAL)
@@ -125,7 +113,6 @@ export default function SignUpForm() {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-
         <div>
           <label htmlFor="password" className={labelClass}>
             Password
@@ -143,7 +130,7 @@ export default function SignUpForm() {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#737685]"
+              className="absolute top-1/2 right-3 -translate-y-1/2 text-xs text-[#737685]"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
@@ -177,35 +164,39 @@ export default function SignUpForm() {
         </div>
       </div>
 
-     
-      <div className="rounded-lg bg-[#E8EDFF] p-3 space-y-2">
+      <div className="space-y-2 rounded-lg bg-[#E8EDFF] p-3">
         <p className="flex items-center gap-2 text-[10px] text-gray-600">
-          <span>{password.length >= 8 ? "✓" : "○"}</span>
+          <span>
+            {password.length >= 8 && password.length <= 64 ? "✓" : "○"}
+          </span>
           At least 8 characters
         </p>
 
         <p className="flex items-center gap-2 text-[10px] text-gray-600">
-          <span>
-            {/[A-Z]/.test(password) &&
-            /[a-z]/.test(password) &&
-            /[0-9]/.test(password)
-              ? "✓"
-              : "○"}
-          </span>
-          One uppercase, lowercase, and digit
+          <span>{/[a-z]/.test(password) ? "✓" : "○"}</span>
+          One lowercase letter
         </p>
 
-        <p className="flex items-center gap-2 text-[11px] text-[#434654">
+        <p className="flex items-center gap-2 text-[10px] text-gray-600">
+          <span>
+            {/[A-Z]/.test(password) && /[0-9]/.test(password) ? "✓" : "○"}
+          </span>
+          One uppercase letter and one digit
+        </p>
+
+        <p className="flex items-center gap-2 text-[11px] text-[#434654]">
           <span>{/[^A-Za-z0-9\s]/.test(password) ? "✓" : "○"}</span>
           One special character
         </p>
       </div>
 
-    
-      {apiError && (
-        <p role="alert" className="text-sm text-error-color">
-          {apiError}
+      {serverError && (
+        <p role="alert" className="text-sm text-red-500">
+          {serverError}
         </p>
+      )}
+      {successMessage && (
+        <p className="text-sm text-green-600">{successMessage}</p>
       )}
 
       <button
