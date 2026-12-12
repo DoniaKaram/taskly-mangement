@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import LogoutButton from "@/features/auth/components/LogoutButton ";
+
 import {
   X,
   Folder,
@@ -70,7 +72,7 @@ export default function MobileSidebar({ open, onClose }: MobileSidebarProps) {
         </nav>
 
         <div className="border-t border-[#E5E8F2] p-4">
-          <p className="text-xs text-red-500">Logout</p>
+          <LogoutButton collapsed={false} className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-xs text-red-500 hover:bg-red-50" />
         </div>
       </aside>
     </div>

@@ -1,3 +1,4 @@
+import Link from "next/dist/client/link";
 import SignUpForm from "../../features/auth/components/SignUpForm";
 
 export default function SignUpPage() {
@@ -22,12 +23,12 @@ export default function SignUpPage() {
 
         <p className="mt-10 text-center text-xs text-[#4F5F7B]">
           Already have an account?{" "}
-          <a
-            href="/login"
+          <Link
+            href="/Login"
             className="font-semibold text-[#001848] hover:underline"
           >
             Log in
-          </a>
+          </Link>
         </p>
       </div>
     </main>

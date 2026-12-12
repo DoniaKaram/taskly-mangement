@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
+import LogoutButton from "@/features/auth/components/LogoutButton ";                            
 import {
   LayoutDashboard,
   Folder,
@@ -22,15 +22,42 @@ type SidebarProps = {
   onToggleCollapse: () => void;
 };
 
-const projectLinks = [
-  { label: "Epics", href: "/project/epics", icon: LayoutDashboard },
-  { label: "Tasks", href: "/project/tasks", icon: ListTodo },
-  { label: "Members", href: "/project/members", icon: Users },
-  { label: "Details", href: "/project/details", icon: FileText },
-];
+
 
 export default function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
   const pathname = usePathname();
+
+const projectId = pathname.match(
+  /^\/project\/([^/]+)(?:\/|$)/
+)?.[1];
+
+const isInsideProject =
+  !!projectId && projectId !== "add";
+
+const projectLinks = projectId
+  ? [
+      {
+        label: "Tasks",
+        href: `/project/${projectId}/tasks`,
+        icon: ListTodo,
+      },
+      {
+        label: "Members",
+        href: `/project/${projectId}/members`,
+        icon: Users,
+      },
+      {
+        label: "Epics",
+        href: `/project/${projectId}/epics`,
+        icon: LayoutDashboard,
+      },
+      {
+        label: "Details",
+        href: `/project/${projectId}/edit`,
+        icon: FileText,
+      },
+    ]
+  : [];
 
   const [accordionOpen, setAccordionOpen] = useState(true);
   const [projectPopupOpen, setProjectPopupOpen] = useState(false);
@@ -54,12 +81,13 @@ export default function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
     };
   }, []);
 
-  const navClass = (href: string) =>
-    `flex items-center gap-3 rounded-md px-3 py-2 text-xs transition ${
-      pathname === href
-        ? "bg-[#DCE5FF] font-semibold text-[#041B3C]"
-        : "text-[#35496C] hover:bg-[#E8EDFF]"
-    }`;
+const navClass = (href: string) =>
+  `flex items-center gap-3 rounded-md px-3 py-2 text-xs transition ${
+    pathname === href || pathname.startsWith(`${href}/`)
+      ? "bg-[#DCE5FF] font-semibold text-[#041B3C]"
+      : "text-[#35496C] hover:bg-[#E8EDFF]"
+  }`;
+
 
   return (
     <aside
@@ -78,7 +106,7 @@ export default function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
         </Link>
       </div>
 
-      {/* Navigation */}
+  
       <nav className="flex-1 space-y-2 overflow-y-auto px-3">
         <Link
           href="/project"
@@ -97,8 +125,8 @@ export default function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
           <ChartNoAxesColumn size={16} className="shrink-0" />
           {!collapsed && <span>My Statistics</span>}
         </Link>
-
-        <div className="relative" ref={popupRef}>
+{isInsideProject && (
+ <div className="relative" ref={popupRef}>
           {collapsed ? (
             <button
               type="button"
@@ -173,6 +201,8 @@ export default function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
             </div>
           )}
         </div>
+)}
+       
       </nav>
 
       <div className="space-y-2 border-t border-[#E5E8F2] p-3">
@@ -190,14 +220,10 @@ export default function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
             </>
           )}
         </button>
-
-        <button
-          type="button"
-          className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-xs text-red-500 hover:bg-red-50"
-        >
-          <LogOut size={15} />
-          {!collapsed && <span>Logout</span>}
-        </button>
+<LogoutButton
+  collapsed={collapsed}
+  className="flex w-full items-center gap-3 rounded-md px-3 py-2 text-xs text-red-500 hover:bg-red-50"
+/>
       </div>
     </aside>
   );
